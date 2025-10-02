@@ -1,0 +1,142 @@
+
+body {
+    background-color: #fff;
+    color: #000;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #fff;
+    backdrop-filter: blur(20px);
+}
+
+.navbar a {
+    color: #000 !important;
+    font-weight: 500;
+}
+
+/* HERO */
+.hero {
+    width: 100%;
+    display: flex;
+    padding-top: 240px;
+    padding-bottom: 40px;
+    justify-content: top;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.bottom-glow {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    z-index: -1;
+}
+
+#carousel {
+    width: 75%;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    /* Cut all corners */
+    overflow: hidden;
+    transition: width 1s ease-in-out;
+}
+@media (max-width: 1000px) {
+    #carousel {
+        width: 100%;
+    }
+}
+
+/* FEATURES GRID */
+.features {
+    padding: 6rem 2rem;
+}
+
+.feature {
+    padding: 2rem;
+    background: transparent;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature .bi {
+    margin-right: 5px;
+}
+
+#links {
+    background: transparent;
+    align-items: center;
+    width: 100%;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FOOTER */
+footer {
+    background: transparent;
+    padding: 2rem;
+    text-align: center;
+    color: #888;
+    font-size: 0.9rem;
+}
+#interested {
+    background: linear-gradient(135deg, #3a0ca3, #7209b7, #f72585);
+    color: #fff;
+    padding: 6rem 2rem;
+    margin-top: 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#interested h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+#interested p {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+#interested .btn {
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#interested .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.banner-section img {
+    border-radius: 30px !important;
+}
