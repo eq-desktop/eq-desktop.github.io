@@ -1,0 +1,53 @@
+{{ define "main" }}
+
+<div class="min-h-screen bg-[#0b0b0b] text-zinc-100">
+
+  {{ partial "page-header.html" . }}
+
+  <!-- HERO -->
+  <section class="flex-col items-center justify-center px-6 text-center mb-2">
+    <h1 class="text-4xl md-32 py-16 font-semibold">
+      About <span class="text-blue-500">Eq Desktop</span>
+    </h1>
+    <p class="mx-auto text-lg text-zinc-400 leading-relaxed max-w-3xl pb-8" style="padding-bottom: 5rem;">
+      Eq Desktop is a community-driven initiative building elegant, open tools for the Linux desktop.
+      We focus on ownership, clarity, integration, and a seamless user experience.
+    </p>
+  </section>
+
+  <!-- MISSION -->
+  <section class="border-t border-zinc-900 py-16 px-6 text-center">
+    <h2 class="text-xl font-semibold text-white">Our Mission</h2>
+    <p class="mt-4 text-zinc-400 leading-relaxed max-w-3xl mx-auto">
+      Eq Desktop exists to restore elegance and ownership to Linux. We provide tools that are transparent, flexible,
+      and integrated by design, letting users craft their ideal desktop environment.
+    </p>
+  </section>
+
+  <!-- VALUES -->
+  <section class="border-t border-zinc-900 py-16 px-6 text-center">
+    <h2 class="text-xl font-semibold text-white">Our Values</h2>
+
+    <div class="mt-6 flex flex-wrap justify-center gap-6">
+      <div class="bg-[#111111] rounded-xl p-6 w-64">
+        <h3 class="text-white font-semibold mb-2">Transparency</h3>
+        <p class="text-zinc-400 text-sm">Every line of code and design decision is open and documented.</p>
+      </div>
+
+      <div class="bg-[#111111] rounded-xl p-6 w-64">
+        <h3 class="text-white font-semibold mb-2">Flexibility</h3>
+        <p class="text-zinc-400 text-sm">Users can configure their workspace exactly how they want.</p>
+      </div>
+
+      <div class="bg-[#111111] rounded-xl p-6 w-64">
+        <h3 class="text-white font-semibold mb-2">Integration</h3>
+        <p class="text-zinc-400 text-sm">Our tools are designed to work seamlessly together for maximum efficiency.</p>
+      </div>
+    </div>
+  </section>
+
+  {{ partial "footer.html" . }}
+
+</div>
+
+{{ end }}

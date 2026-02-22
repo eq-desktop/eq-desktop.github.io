@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body, html {
+    background-color: #0b0b0b;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120px 8vw;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* White glow from bottom radial */
+    background: radial-gradient(circle at 50% 200%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0) 100%);
+}
+.footer-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.footer-column {
+    margin: 0 20px;
+}
+.footer p {
+    color: white;
+    font-weight: 400;
+}
+.footer h3 {
+    color: white;
+    font-weight: 700;
+}
+.footer a {
+    color: white;
+    text-decoration: none;
+}
+.footer ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+.footer ul a {
+    transition: opacity 0.3s ease;
+}
+.footer-wrapper:hover a {
+    opacity: 0.5;
+}
+.footer-wrapper a:hover {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .footer-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        text-align: center;
+    }
+}

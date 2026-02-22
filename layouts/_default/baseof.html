@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Site.Title }}</title>
+
+  {{ $css := resources.Get "css/main.css" | css.PostCSS }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <link rel="icon" href="/favicon.svg">
+</head>
+<body >
+    {{ block "main" . }}{{ end }}
+</body>
+</html>

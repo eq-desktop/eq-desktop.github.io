@@ -1,0 +1,20 @@
+<div class="relative text-zinc-100 py-8 px-6 h-32 overflow-hidden">
+  <div class="relative z-10 mx-auto flex flex-row justify-between items-center gap-12 w-ful">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
+        <a href="/">
+          {{ $logo := resources.Get "images/logo.svg" }}
+          <img src="{{ $logo.RelPermalink }}" alt="logo" width="64">
+        </a>
+    </h1>
+
+    {{ if .Params.cta }}
+    <div class="flex justify-center gap-2 flex-wrap align-center">
+      {{ range .Params.cta }}
+      <a href="{{ .url }}" class="rounded-xl px-6 py-3 font-medium transition text-white">
+        {{ .label }}
+      </a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</div>
