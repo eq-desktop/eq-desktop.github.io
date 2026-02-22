@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+<meta charset="UTF-8" />
+<title>Aureli</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Aureli Desktop">
+<meta property="og:image" content="/images/preview.png">
+<link rel="icon" href="/images/logo.svg" type="image/svg">
+
+<link rel="stylesheet" href="/css/main.css">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0b0b0b;
+    color: white;
+    font-family: system-ui, sans-serif;
+    overflow-x: hidden;
+}
+
+#logo {
+    position: fixed;
+    top: 30px;
+    left: 50px;
+    font-size: 18px;
+    opacity: 0;
+    z-index: 10;
+    user-select: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#logo>a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-wrap-mode: nowrap !important;
+}
+
+#logo>a>img {
+    opacity: 1;
+}
+
+#logo>a>span {
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    position: absolute;
+    transform: translate(0px, 0);
+}
+#logo>a>img:hover ~ span,
+#logo>a>span:hover {
+    opacity: 1;
+    transform: translate(70px, 0);
+}
+
+main {
+    position: relative;
+    z-index: 5;
+}
+
+section {
+    padding: 120px 8vw;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero {
+    min-height: 100vh;
+    justify-content: center;
+}
+
+.hero h1 {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(5rem, 30vw, 20rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to bottom, var(--g1, #fff), var(--g2, #555), var(--g3, #111), var(--g4, #0b0b0b));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0;
+    max-width: 480px;
+}
+
+.quote span,
+.quote h2 {
+    text-align: center;
+}
+
+.scroll-trigger {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.scroll-trigger h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.scroll-trigger p {
+    max-width: 520px;
+    opacity: 0.75;
+}
+
+.scroll-trigger img {
+    transform: perspective(1000px) rotateY(-30deg) rotateX(10deg);
+}
+
+#dock {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#dock-div {
+    align-self: center;
+    justify-self: center;
+    width: 520px;
+    height: 85px;
+    border: 1px solid #555;
+    border-left: transparent;
+    border-right: transparent;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border-radius: 30px;
+}
+
+.dock-item {
+    cursor: pointer;
+    transition: scale 0.1s ease-in-out;
+}
+
+.image-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.image-section img.to-left {
+    transform: perspective(1000px) rotateY(-30deg) rotateX(10deg);
+}
+
+.image-section img.to-right {
+    transform: perspective(1000px) rotateY(30deg) rotateX(10deg);
+}
+
+.lock-screen img {
+    border-radius: 25px !important;
+}
+
+code {
+    background: #222 !important;
+    color: #fff !important;
+    padding: 0.2em 0.4em;
+    border-radius: 20px !important;
+    text-wrap: normal;
+}
+
+.hljs-string {
+    color: #67ad79 !important;
+}
+
+ 
+
+.bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.box {
+    background: rgba(255,255,255,0.06);
+    border-radius: 18px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.box h3 {
+    margin: 0 0 8px;
+    font-weight: 500;
+}
+
+.box p {
+    margin: 0;
+    opacity: 0.7;
+    font-size: 0.95rem;
+}
+
+.box.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.box.wide {
+    grid-column: span 2;
+}
+
+.dock-item:hover {
+    scale: 1.2 !important;
+}
+
+.grid-wrapper {
+    width: 100%;
+    display: flex;
+    padding-top: 0;
+    padding-bottom: 0;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.row-top,
+.row-bottom {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    will-change: transform;
+}
+
+.grid-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 auto;
+    width: 200px;
+    height: 200px;
+    background: #111;
+    border-radius: 25px;
+    overflow: hidden !important;
+    cursor: pointer;
+    transition: scale 0.3s cubic-bezier(0.215, 0.610, 0.355, 1), opacity 0.3s ease;
+}
+
+.grid-item * {
+     
+    width: 100%;
+    height: 100%;
+}
+
+.row-top:hover .grid-item,
+.row-bottom:hover .grid-item {
+    opacity: 0.5;
+    z-index: 1;
+    scale: 0.98;
+}
+
+.row-top .grid-item:hover,
+.row-bottom .grid-item:hover {
+    opacity: 1;
+    scale: 1.02 !important;
+    z-index: 2;
+}
+
+.notch-feature-header {
+    position: fixed;
+    height: 100vh;
+    width: 100vh;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    user-select: none;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+#notch-feature-h1 {
+    position: absolute;
+    font-size: 4rem;
+    font-weight: 600;
+    width: max-content;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#notch-circle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 10px;
+    opacity: 0;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.notch-view {
+    opacity: 0;
+    position: absolute;
+    filter: blur(20px);
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 20px;
+}
+
+#notch-timer {
+    margin: 0 10px;
+}
+
+#notch-timer div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+div.button {
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    border: none;
+    background: #ffffff11;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ffffff11;
+    box-shadow: 
+        inset -9px -9px 0px -11px rgba(255, 255, 255, 0.2),
+        inset  9px  9px 0px -11px rgba(255, 255, 255, 0.2),
+        inset 0px -8px 0px -7px rgba(255, 255, 255, 0.2),
+        inset 0px  8px 0px -7px rgba(255, 255, 255, 0.2);
+}
+div.button.primary {
+    background: #ff373755;
+    border: 1px solid #ff373722;
+    box-shadow: 
+        inset -9px -9px 0px -11px #ff3737aa,
+        inset  9px  9px 0px -11px #ff3737aa,
+        inset 0px -8px 0px -7px #ff3737aa,
+        inset 0px  8px 0px -7px #ff3737aa;
+}
+
+#notch-charge div {
+    color: #39ff6e;
+    font-weight: 700;
+    width: 135px;
+    gap: 5px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+#notch-media {
+    margin: 0 10px;
+    width: calc(100% - 20px);
+    display: flex;
+    flex-direction: column;
+    align-items: space-between;
+    justify-content: center;
+}
+
+#notch-media div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+}
+
+#notch-media #notch-media-middle {
+    justify-content: center;
+}
+
+#notch-media div .loading-bar {
+    width: 70%;
+    height: 4px;
+    background-color: #fff;
+    border-radius: 2px;
+}
+
+#notch-media div .media-tn {
+    width: 100px;
+    height: 100px;
+    border-radius: 30px;
+    overflow: hidden;
+    background-color: #555;
+}
+
+#notch-media div .btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+}
+
+#notch-media-bottom {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+ 
+
+.cta {
+    text-align: center;
+}
+
+.cta button {
+    margin-top: 24px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: none;
+    background: white;
+    color: black;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+ 
+@media (max-width: 768px) {
+
+    section {
+        padding: 80px 6vw;
+    }
+
+    #logo {
+        top: 20px;
+        left: 20px;
+        font-size: 16px;
+    }
+
+     
+    .hero h1 {
+        font-size: clamp(3rem, 18vw, 6rem);
+    }
+
+    .hero p {
+        font-size: 1rem;
+        text-align: center;
+        margin: 20px auto 0;
+    }
+
+     
+    .scroll-trigger {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .scroll-trigger img {
+        transform: none;
+        width: 100%;
+        max-width: 400px;
+    }
+
+     
+    .image-section {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .image-section img.to-left,
+    .image-section img.to-right {
+        transform: none;
+        width: 100%;
+        max-width: 400px;
+    }
+
+     
+    #dock-div {
+        width: 100%;
+        max-width: 100%;
+        height: 70px;
+        border-radius: 20px;
+    }
+
+    .dock-item {
+        width: 50px;
+        height: 50px
+    }
+
+    .dock-item img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .dock-item:hover {
+        scale: 1.05 !important;
+    }
+
+     
+    .bento {
+        grid-template-columns: 1fr;
+    }
+
+    .box.large,
+    .box.wide {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+     
+    .row-top,
+    .row-bottom {
+        gap: 1rem;
+    }
+
+    .grid-item {
+        width: 150px;
+        height: 150px;
+    }
+
+    .grid-item-4 {
+        width: 300px !important;
+        height: 150px !important;
+    }
+
+    .grid-item-3 {
+        width: 200px !important;
+        height: 150px !important;
+    }
+
+     
+    .notch-feature-header {
+        width: 100vw;
+        height: 100vh;
+    }
+
+    #notch-feature-h1 {
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    #notch-media div .media-tn {
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+    }
+
+    #notch-media div .btn,
+    div.button {
+        width: 50px;
+        height: 50px;
+    }
+}
+</style>
+</head>
+
+<body>
+    <div id="logo"><a href="/"><img src="/images/logo.svg" width="32" height="32" /><span>Eq Desktop</span></a></div>
+    <div class="hero">
+      <h1>Aureli</h1>
+    </div>
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            <main>
+            <section class="hero">
+            </section>
+
+            <section class="quote">
+                <h2>
+                    <i class="bi bi-quote" style="font-size: 42px;"></i>
+                    <span>
+                        Reinventing the wheel isn't a waste when you understand why it rolls — that's how you learn to make it turn in new directions
+                    </span>
+                    <i class="bi bi-quote" style="font-size: 42px;position: absolute; transform: rotate(180deg)"></i>
+                </h2>
+                <span class="author" style="padding-top: 80px;padding-left: 42px;font-size: 18px">- Inspired by Jeff Atwood</span>
+            </section>
+
+            <section class="scroll-trigger image-section">
+                <div>
+                    <h2>Designed to Move</h2>
+                    <p>
+                        Aureli is the foundation of a modern, streamlined Linux desktop.
+                        With its flagship shell, eqSh, you get elegant panels, dynamic
+                        notifications, intuitive launchers, and comprehensive workflow
+                        tools — all open, owned, and designed for your productivity.
+                    </p>
+                </div>
+                <p class="right-side">
+                    <img class="to-left" src="/images/image.png" width="500" />
+                </p>
+            </section>
+
+            <section class="bento">
+                <div class="box large">
+                    <h3>Unified Shell</h3>
+                    <p>eqSh blends panel, launcher, notifications, and more into one seamless interface.</p>
+                </div>
+
+                <div class="box">
+                    <h3>Designed for Hyprland</h3>
+                    <p>Aureli’s core shell is built with Hyprland in mind — fast, responsive, beautiful.</p>
+                </div>
+
+                <div class="box">
+                    <h3>Open Source First</h3>
+                    <p>Every line is transparent, open, and available for contribution.</p>
+                </div>
+
+                <div class="box wide">
+                    <h3>Your Desktop, Your Rules</h3>
+                    <p>Flexible configuration lets you craft exactly the system you want.</p>
+                </div>
+            </section>
+
+            <section class="liquid-glass image-section">
+                <iframe width="560" height="315" class="to-right" src="https://www.youtube.com/embed/b3xcJu25iTY?si=46UL06hU6cIeuh2r" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div>
+                    <h2>Liquid Glass</h2>
+                    <p>
+                        Aureli introduces a unified Liquid Glass material -
+                        depth-aware, light-reactive, and performance-optimized.
+                        Surfaces feel layered, not stacked.
+                    </p>
+                    <p>
+                        Subtle blur. Adaptive translucency.
+                        Motion that respects the hardware.
+                    </p>
+                </div>
+            </section>
+
+            <section id="image-section">
+                <div>
+                    <h2>Powerful Dock</h2>
+                </div>
+                <div id="dock-div">
+                    <div class="dock-item">
+                        <img src="/images/finder.png" width="72" />
+                    </div>
+                    <div class="dock-item">
+                        <img src="/images/launchpad.png" width="72" />
+                    </div>
+                    <div class="dock-item">
+                        <img src="/images/settings.png" width="72" />
+                    </div>
+                    <div class="dock-item">
+                        <img src="/images/kitty.png" width="72" />
+                    </div>
+                    <div class="dock-item">
+                        <img src="/images/firefox.png" width="72" />
+                    </div>
+                    <div class="dock-item">
+                        <img src="/images/vscode.png" width="72" />
+                    </div>
+                    <div class="dock-item">
+                        <img src="/images/disk.png" width="64" />
+                    </div>
+                </div>
+                <p>
+                    A powerful dock provides instant access to your favorite applications.
+                    It's designed to be fast, responsive, and easy to use.
+                </p>
+            </section>
+
+            <section class="control-center image-section">
+                <img src="/images/liquid-glass.png" class="to-right" width="300" />
+                <div>
+                    <h2>Control Center</h2>
+                    <p>
+                        Instant access to system controls without breaking flow.
+                        Network, audio, power, performance profiles —
+                        unified in one responsive panel.
+                    </p>
+                    <p>
+                        Designed for speed.
+                        Built for clarity.
+                    </p>
+                </div>
+            </section>
+
+            <section class="lock-screen image-section">
+                <div>
+                    <h2>Lock Screen</h2>
+                    <p>
+                        A focused, distraction-free entry point.
+                        Live system indicators. Media controls.
+                        Ambient time and date presentation.
+                    </p>
+                    <p>
+                        Elegant when idle.
+                        Immediate when needed.
+                    </p>
+                </div>
+                <img src="/images/lockscreen.png" class="to-left" width="500" data-speed="1.2" />
+            </section>
+
+            <section class="settings-app image-section">
+                <img id="settings-app-img" class="to-right" src="/images/settings-app.png" width="500" data-speed="0.9" />
+                <div>
+                    <h2>Settings</h2>
+                    <p>
+                        A modular configuration experience built on clarity.
+                        No clutter. No hunting.
+                    </p>
+                    <p>
+                        Everything from appearance to system behavior
+                        is accessible, searchable, and structured.
+                    </p>
+                </div>
+            </section>
+
+            <section class="kavo">
+                <h2>Kavo</h2>
+                <p>
+                    Aureli is powered by Kavo — a purpose-built
+                    component language designed for dynamic desktop extensions.
+                </p>
+                <p>
+                    Declarative structure.
+                    Strong typing.
+                    Plugin-level isolation.
+                    Designed for real UI creation — not configuration.
+                </p>
+                <pre>
+<code class="language-cs dark">plugin "aureli-base" {
+    meta {
+        name: "Base Aureli System"
+        version: "0.1.0"
+        api: "Elephant-1"
+        description: "This is the Base plugin for all Aureli Widgets"
+        author: "Eq Desktop"
+    }
+
+    @import "DayCalendar.kvo"
+    @import "BatterySlots.kvo"
+    @import "DigitalClock.kvo"
+    @import "Calendar.kvo"
+    @import "Image.kvo"
+    @import "Weather.kvo"
+    @import "Events.kvo"
+}
+</code>
+                </pre>
+            </section>
+
+            <section class="grid-wrapper">
+                <div id="grid-wrapper-info">
+                    <h2>Built to Flow</h2>
+                    <p>
+                        Aureli's widgets are designed to flow
+                        seamlessly into your workflow. Being fast and performant makes them never interrupt your flow.
+                    </p>
+                    <p>
+                        Not enough? Using Aureli Plugins you can install new ones anytime.
+                    </p>
+                </div>
+                <div class="row-top">
+                    <div class="grid-item">
+                        <img src="/images/wi/date.png" />
+                    </div>
+                    <div class="grid-item">
+                        <img src="/images/wi/calender.png" />
+                    </div>
+                    <div class="grid-item">
+                        <img src="/images/wi/events.png" />
+                    </div>
+                    <div class="grid-item">
+                        <img src="/images/wi/weather.png" />
+                    </div>
+                    <div class="grid-item grid-item-4" style="width: 450px">
+                        <img src="/images/wi/battery.png" />
+                    </div>
+                    <div class="grid-item grid-item-3" style="width: 350px">
+                        <img src="/images/wi/image.png" />
+                    </div>
+                </div>
+                <div class="row-bottom">
+                    <div class="grid-item">
+                        <img src="/images/wi/date-blue.png" />
+                    </div>
+                    <div class="grid-item">
+                        <img src="/images/wi/calender-blue.png" />
+                    </div>
+                    <div class="grid-item">
+                        <img src="/images/wi/events-blue.png" />
+                    </div>
+                    <div class="grid-item">
+                        <img src="/images/wi/weather-blue.png" />
+                    </div>
+                    <div class="grid-item grid-item-4" style="width: 450px">
+                        <img src="/images/wi/battery-blue.png" />
+                    </div>
+                    <div class="grid-item grid-item-3" style="width: 350px">
+                        <img src="/images/wi/image-blue.png" />
+                    </div>
+                </div>
+            </section>
+            <section class="notch-feature" style="height: 200vh">
+            </section>
+
+            <section class="cta" data-speed="0.8">
+                <h2>Build your workspace with Aureli</h2>
+                <button>Get Started</button>
+            </section>
+
+            <section style="padding-bottom: 0;padding: 0;">
+                <footer class="footer">
+  <div class="footer-wrapper">
+      <div class="footer-column">
+          <h3>About</h3>
+          <ul>
+              <li><a href="/about">The Project</a></li>
+              <li><a href="/license">License</a></li>
+          </ul>
+      </div>
+      <div class="footer-column">
+          <h3>Community</h3>
+          <ul>
+              <li><a href="https://discord.gg/ssGb7qbJ86">Discord</a></li>
+              <li><a href="https://github.com/eq-desktop">GitHub</a></li>
+          </ul>
+      </div>
+      <div class="footer-column">
+          <h3>Resources</h3>
+          <ul>
+              <li><a href="/wiki">Documentation</a></li>
+              <li><a href="/blog">Blog</a></li>
+              <li><a href="/changelog">Changelog</a></li>
+          </ul>
+      </div>
+  </div>
+  <p class="self-center">Reinventing the wheel so you can make it turn however you want</p>
+  <p>Copyright © 2025-2026 Eq Desktop</p>
+</footer>
+            </section>
+
+            </main>
+        </div>
+    </div>
+    <div class="notch-feature-header">
+        <h1 id="notch-feature-h1">Oh… And one last thing.</h1>
+        <div id="notch-circle">
+            <div id="notch-charge" class="notch-view">
+                <p>Charging</p>
+                <div>
+                    <p>100%</p>
+                        <i class="bi bi-battery-full" style="font-size: 42px;"></i>
+                </div>
+            </div>
+            <div id="notch-timer" class="notch-view">
+                <div>
+                    <div class="button primary">
+                        <i class="bi bi-play-fill" style="font-size: 42px;color: #ff3737;"></i>
+                    </div>
+                    <div class="button">
+                        <i class="bi bi-x" style="font-size: 42px;color: #fff;"></i>
+                    </div>
+                </div>
+                <div style="width: 70px">
+                    <p style="color: #ff3737; font-size: 20px; font-weight: 700;">5:00</p>
+                </div>
+            </div>
+            <div id="notch-media" class="notch-view">
+                <div id="notch-media-top">
+                    <div class="media-tn">
+                        <img src="/images/tn.png" width="100" />
+                    </div>
+                    <p>The Dynamic Notch</p>
+                </div>
+                <div id="notch-media-middle">
+                    <p>01:28</p>
+                    <div class="loading-bar"></div>
+                    <p>-03:05</p>
+                </div>
+                <div id="notch-media-bottom">
+                    <div class="btn">
+                        <i class="bi bi-skip-start-fill" style="font-size: 42px;color: #fff;"></i>
+                    </div>
+                    <div class="btn">
+                        <i class="bi bi-play-fill" style="font-size: 42px;color: #ffffff;"></i>
+                    </div>
+                    <div class="btn">
+                        <i class="bi bi-skip-end-fill" style="font-size: 42px;color: #fff;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollSmoother.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script>
+hljs.highlightAll();
+gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollSmoother);
+
+const smooth = ScrollSmoother.create({
+	smooth: 1,
+	effects: true
+});
+
+gsap.from(".box", {
+    opacity: 0,
+    y: 40,
+    stagger: 0.1,
+    scrollTrigger: {
+        trigger: ".bento",
+        start: "top 80%"
+    }
+});
+document.querySelectorAll(".dock-item").forEach(el=>{
+  el.addEventListener("mousemove", e=>{
+    const r = el.getBoundingClientRect();
+    const dx = (e.clientX - r.left - r.width/2) / r.width;
+    const dy = (e.clientY - r.top - r.height/2) / r.height;
+
+    gsap.to(el,{
+      scale:1.3,
+      rotationY: dx * 25,
+      rotationX: -dy * 25,
+      duration:.2
+    });
+  });
+
+  el.addEventListener("mouseleave",()=>{
+    gsap.to(el,{scale:1, rotationX:0, rotationY:0});
+  });
+});
+function createVelocityRow(selector, direction = 1, baseSpeed = 0.3) {
+    const row = document.querySelector(selector);
+
+    row.innerHTML += row.innerHTML;
+
+    const width = row.scrollWidth / 2;
+
+    let x = direction === 1 ? 0 : -width;
+    let currentSpeed = 0;
+    let speedMultiplier = 1;
+
+    row.addEventListener("mouseenter", () => {
+        gsap.to({ value: speedMultiplier }, {
+            value: 0.15, 
+            duration: 0.4,
+            ease: "power2.out",
+            onUpdate() {
+                speedMultiplier = this.targets()[0].value;
+            }
+        });
+    });
+
+    row.addEventListener("mouseleave", () => {
+        gsap.to({ value: speedMultiplier }, {
+            value: 1,
+            duration: 0.6,
+            ease: "power2.out",
+            onUpdate() {
+                speedMultiplier = this.targets()[0].value;
+            }
+        });
+    });
+
+    gsap.ticker.add(() => {
+        const velocity = Math.abs(smooth.getVelocity());
+        const targetSpeed = velocity * 0.002 * direction;
+
+        currentSpeed += (targetSpeed - currentSpeed) * 0.1;
+
+        x -= ((baseSpeed * direction) + currentSpeed) * speedMultiplier;
+
+        if (x <= -width) x += width;
+        if (x >= 0) x -= width;
+
+        gsap.set(row, { x });
+    });
+}
+
+createVelocityRow(".row-top", 1, 0.4);
+createVelocityRow(".row-bottom", -1, 0.4);
+
+
+
+const heroH1 = document.querySelector(".hero h1");
+const Logo = document.querySelector("#logo");
+
+gsap.to(heroH1, {
+    scale: 0.9,
+    scrollTrigger: {
+        trigger: ".hero",
+        start: "top top+=100",
+        end: "bottom top",
+        scrub: true
+    }
+});
+
+gsap.to(heroH1, {
+    opacity: 0,
+    scrollTrigger: {
+        trigger: ".hero",
+        start: "top top+=100",
+        end: "bottom top",
+        scrub: true
+    }
+});
+
+gsap.to(Logo, {
+    opacity: 0.6,
+    scrollTrigger: {
+        trigger: ".hero",
+        start: "bottom-=100 top",
+        end: "bottom-=50 top",
+        scrub: 1
+    }
+});
+
+const notchSection = document.querySelector(".notch-feature");
+const notchText = document.querySelector("#notch-feature-h1");
+const notchCircle = document.querySelector("#notch-circle");
+
+gsap.set(notchText, { opacity: 0, scale: 1, transformOrigin: "50% 50%" });
+gsap.set(notchCircle, { opacity: 1, scale: 0, transformOrigin: "50% 50%", y: "40" });
+
+const tl = gsap.timeline({
+    scrollTrigger: {
+        trigger: notchSection,
+        start: "top+=500 center",
+        end: "bottom+=1000 center",
+        scrub: true,
+        pin: true
+    }
+});
+
+
+tl.to(".notch-feature-header", {
+    opacity: 1,
+    duration: 0,
+    ease: "power2.out"
+})
+
+.to(notchText, {
+    opacity: 1,
+    scale: 1.15,
+    duration: 0.3,
+    ease: "power2.out"
+})
+
+
+.to(notchText, {
+    scale: 0,
+    duration: 0.4,
+    ease: "power3.in"
+}, "+=0.1") 
+
+
+.to(notchCircle, {
+    opacity: 1,
+    scale: 1,
+    duration: 0.4,
+    ease: "power2.out"
+}, "-=0.1") 
+
+.to("body", {
+    duration: 0.4,
+    "background-color": "#ffffff"
+})
+
+.to(notchCircle, {
+    duration: 0.4,
+    "background-color": "#0b0b0b"
+}, "-=0.4")
+
+.to("#logo", {
+    duration: 0.4,
+    "color": "#0b0b0b"
+}, "-=0.4")
+
+.to(notchCircle, {
+    scale: 1.3,
+    duration: 0.5,
+    ease: "bounce3.in"
+})
+
+.to(notchCircle, {
+    scale: 1,
+    width: "200px",
+    height: "40px",
+    "border-radius": "20px",
+    duration: 0.3,
+    ease: "linear"
+})
+
+.to("#notch-charge", { opacity: 1, duration: 0.6, filter: "blur(0px)", ease: "power2.out" })
+.to(notchCircle, {
+    width: "300px",
+    height: "80px",
+    "border-radius": "40px",
+    duration: 0.5,
+    ease: "power2.out"
+}, "-=0.6")
+
+.to("#notch-charge", { opacity: 0, duration: 0.3, filter: "blur(20px)", ease: "power2.out" })
+
+.to(notchCircle, {
+    width: "120px",
+    height: "80px",
+    duration: 0.2,
+    ease: "power2.out"
+}, "-=0.3")
+
+.to("#notch-timer", { opacity: 1, duration: 0.6, filter: "blur(0px)", ease: "power2.out" })
+
+.to(notchCircle, {
+    width: "300px",
+    height: "80px",
+    "border-radius": "40px",
+    duration: 0.5,
+    ease: "power2.out"
+}, "-=0.75")
+
+.to("#notch-timer", { opacity: 0, duration: 0.3, filter: "blur(20px)", ease: "power2.out" })
+
+.to(notchCircle, {
+    width: "120px",
+    height: "80px",
+    duration: 0.2,
+    ease: "power2.out"
+}, "-=0.3")
+
+.to("#notch-media", { opacity: 1, duration: 0.6, filter: "blur(0px)", ease: "power2.out" })
+
+.to(notchCircle, {
+    width: "calc(min(500px, 90%))",
+    height: "230px",
+    "border-radius": "40px",
+    duration: 0.5,
+    ease: "power2.out"
+}, "-=0.75")
+
+.to("#notch-media", { duration: 0.5 })
+
+.to("#notch-media", { opacity: 0, duration: 0.3, filter: "blur(20px)", ease: "power2.out" })
+
+.to(notchCircle, {
+    width: "40px",
+    height: "40px",
+    "border-radius": "20px",
+    duration: 0.2,
+    ease: "power2.out"
+}, "-=0.3")
+
+
+.to("body", {
+    duration: 0.4,
+    "background-color": "#0b0b0b"
+})
+
+.to("#logo", {
+    duration: 0.4,
+    "color": "#ffffff"
+})
+
+.to(notchCircle, {
+    duration: 0.4,
+    "background-color": "#ffffff"
+}, "-=0.4")
+
+.to(notchCircle, {
+    scale: 0,
+    opacity: 0,
+    duration: 0.4,
+    ease: "power2.in"
+}, "-=0.2")
+
+const btn = document.querySelector(".cta button");
+
+btn.addEventListener("mousemove",e=>{
+  const r = btn.getBoundingClientRect();
+  const x = e.clientX - (r.left+r.width/2);
+  const y = e.clientY - (r.top+r.height/2);
+
+  gsap.to(btn,{
+    x:x*0.3,
+    y:y*0.3,
+    transformOrigin:"center center",
+    duration:.3
+  });
+});
+
+btn.addEventListener("mouseleave",()=>{
+  gsap.to(btn,{x:0,y:0});
+});
+
+window.addEventListener("beforeunload",()=>{
+  document.body.style.opacity=0;
+});
+if (window.matchMedia('(prefers-reduced-motion)').matches) {
+    ScrollTrigger.killAll();
+}
+</script>
+</body>
+</html>
